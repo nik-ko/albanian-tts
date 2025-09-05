@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  albanian-tts:
+    build: .
+    ports:
+      - "127.0.0.1:7861:7860"
+    volumes:
+      # Mount HuggingFace cache directory to persist downloaded models
+      - ./hf_cache:/root/.cache/huggingface
+    environment:
+      #      - TRANSFORMERS_CACHE=/root/.cache/huggingface
+      - HF_HOME=/root/.cache/huggingface
+    restart: unless-stopped
+    container_name: mms-tts-albanian
+    entrypoint: ["python", "app.py", "--server_port", "7860", "--server_name", "0.0.0.0",   "--root_path", "/albanian-tts"]
+
